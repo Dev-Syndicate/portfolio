@@ -1,19 +1,21 @@
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 
-import { internship } from "@/lib/content";
+import { careers } from "@/lib/content";
 import { Bloom } from "@/components/ui/bloom";
 import { Chip } from "@/components/ui/chip";
 import { Reveal } from "@/components/ui/reveal";
 import { buttonVariants } from "@/components/ui/button";
+
+const internship = careers.internship;
 
 /**
  * Home-page internship band.
  *
  * An asymmetric split — the pitch and the Apply button on the left, the four
  * tracks on the right — so it doesn't share a shape with the single centred
- * panel of the close that follows it. Anchored at `#internship` so the hero
- * banner and any external link can point straight here.
+ * panel of the close that follows it. Anchored at `#internship`. Both buttons
+ * open /careers with the internship form already selected.
  */
 export function InternshipCta() {
   return (
@@ -44,14 +46,14 @@ export function InternshipCta() {
 
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
-                    href={internship.cta.href}
+                    href={careers.applyHref("internship")}
                     className={buttonVariants({ size: "lg" })}
                   >
-                    {internship.cta.label}
+                    {internship.cta}
                     <ArrowRight className="size-4" aria-hidden />
                   </Link>
                   <Link
-                    href={internship.href}
+                    href="/careers?apply=internship"
                     className={buttonVariants({ variant: "outline", size: "lg" })}
                   >
                     Programme details

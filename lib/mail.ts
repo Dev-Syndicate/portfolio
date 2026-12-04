@@ -4,7 +4,7 @@ import { site } from "@/lib/content";
 
 /**
  * Shared delivery config and sanitisers for the site's form actions (contact
- * enquiries and internship applications). Lives outside the `"use server"`
+ * enquiries and careers applications). Lives outside the `"use server"`
  * action files because those may only export async functions.
  *
  *   RESEND_API_KEY     — Resend secret key (server-only credential).

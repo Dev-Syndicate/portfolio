@@ -96,7 +96,7 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
-  { href: "/internship", label: "Internship" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -719,49 +719,89 @@ export const closingCta = {
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Internship programme                                                       */
+/* Careers — job applications and the internship programme                   */
 /* -------------------------------------------------------------------------- */
 
-export const internship = {
+/** The two application forms on /careers, keyed by the `?apply=` value. */
+export type ApplicationKind = "internship" | "job";
+
+export const careers = {
   /* Linked from the header, the hero banner, the home section and the footer.
-     One value, so every entry point lands on the same form. */
-  href: "/internship",
-  applyHref: "/internship#apply",
-  banner: "Internship applications are open",
-  heading: { lead: "Learn by shipping.", lit: "Intern with DevSyndicate." },
+     `applyHref` deep-links to one form, already toggled open. */
+  href: "/careers",
+  applyHref: (kind: ApplicationKind) => `/careers?apply=${kind}#apply`,
+  banner: "We’re hiring — jobs & internships open",
+  heading: { lead: "Build what matters.", lit: "Careers at DevSyndicate." },
   intro:
-    "Our internship puts students on real engineering work — the same stack, reviews, and standards as client projects. Tell us about yourself and the track you want, and we’ll get back to you.",
-  tracks: [
-    {
-      name: "Web Development",
-      body: "Next.js, React, TypeScript, and the APIs behind them.",
-    },
-    {
-      name: "Mobile App Development",
-      body: "Cross-platform apps with Flutter, from screens to store builds.",
-    },
-    {
-      name: "AI & Automation",
-      body: "LLM features, data pipelines, and workflow automation.",
-    },
-    {
-      name: "UI/UX Design",
-      body: "Research, interface design, and design systems in Figma.",
-    },
-  ],
+    "Join us full-time or as an intern. Either way you work on real engineering — the same stack, reviews, and standards as client projects. Pick the form that fits you and tell us about yourself.",
   steps: [
-    { title: "Apply", body: "Submit the form with your details and chosen track." },
+    { title: "Apply", body: "Submit the form that fits you — job or internship." },
     { title: "Review", body: "We read every application and shortlist on fit." },
     { title: "Conversation", body: "A short call or task to understand how you work." },
-    { title: "Onboard", body: "Shortlisted students join a team and start building." },
+    { title: "Onboard", body: "Selected applicants join a team and start building." },
   ],
-  yearsOfStudy: [
-    "1st year",
-    "2nd year",
-    "3rd year",
-    "4th year",
-    "Postgraduate",
-    "Recent graduate",
-  ],
-  cta: { label: "Apply for internship", href: "/internship#apply" },
+
+  internship: {
+    label: "Internship",
+    blurb: "For students who want hands-on experience on real projects.",
+    cta: "Apply for internship",
+    /* Home-page wording: the home page speaks about the internship directly
+       (banner + section), while the nav and the page itself say Careers. */
+    banner: "Internship applications are open",
+    heading: { lead: "Learn by shipping.", lit: "Intern with DevSyndicate." },
+    intro:
+      "Our internship puts students on real engineering work — the same stack, reviews, and standards as client projects. Tell us about yourself and the track you want, and we’ll get back to you.",
+    tracks: [
+      {
+        name: "Web Development",
+        body: "Next.js, React, TypeScript, and the APIs behind them.",
+      },
+      {
+        name: "Mobile App Development",
+        body: "Cross-platform apps with Flutter, from screens to store builds.",
+      },
+      {
+        name: "AI & Automation",
+        body: "LLM features, data pipelines, and workflow automation.",
+      },
+      {
+        name: "UI/UX Design",
+        body: "Research, interface design, and design systems in Figma.",
+      },
+    ],
+    yearsOfStudy: [
+      "1st year",
+      "2nd year",
+      "3rd year",
+      "4th year",
+      "Postgraduate",
+      "Recent graduate",
+    ],
+  },
+
+  job: {
+    label: "Job application",
+    blurb: "For experienced professionals applying for a full-time role.",
+    cta: "Apply for a job",
+    roles: [
+      {
+        name: "Full-Stack Developer",
+        body: "Own features end to end across Next.js, APIs, and databases.",
+      },
+      {
+        name: "Mobile App Developer",
+        body: "Ship and maintain Flutter apps for iOS and Android.",
+      },
+      {
+        name: "AI / ML Engineer",
+        body: "Build LLM-backed features and automation into client systems.",
+      },
+      {
+        name: "UI/UX Designer",
+        body: "Turn messy workflows into clear, usable interfaces.",
+      },
+    ],
+    experience: ["0–1 years", "1–3 years", "3–5 years", "5+ years"],
+    noticePeriods: ["Immediate", "15 days", "30 days", "60 days", "90 days"],
+  },
 } as const;

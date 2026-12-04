@@ -44,6 +44,13 @@ const nextConfig: NextConfig = {
         destination: "/blog/:slug",
         permanent: true,
       },
+      // The internship page became the Careers page (jobs + internship).
+      // Old links land on the same internship form, already selected.
+      {
+        source: "/internship",
+        destination: "/careers?apply=internship",
+        permanent: true,
+      },
     ];
   },
 };
