@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { hero } from "@/lib/content";
+import { hero, internship } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { SignalField } from "@/components/artwork/signal-field";
@@ -109,6 +109,31 @@ export function Hero() {
               what keeps the calm band the shape of the headline instead of the
               shape of the page. */}
           <div data-hero-copy className="flex flex-col items-center">
+            {/* Internship announcement — above the fold so students landing on
+                the home page see the way in before anything else. */}
+            <Link
+              href={internship.applyHref}
+              className="chip chip-plain animate-rise-in mb-8 flex-wrap justify-center text-center"
+              /* `.chip` is unlayered CSS and beats utilities, so colour and
+                 wrapping are set inline — the banner must stay legible on a
+                 320px phone rather than overflow it. */
+              style={
+                {
+                  "--rise-delay": "0ms",
+                  color: "var(--foreground)",
+                  whiteSpace: "normal",
+                } as React.CSSProperties
+              }
+            >
+              <span
+                aria-hidden
+                className="size-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_8px_var(--bloom-core)]"
+              />
+              {internship.banner}
+              <span className="font-medium underline underline-offset-4">Apply now</span>
+              <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+
             {/* The headline in two voices — one face, split by contrast alone:
                 a muted setup line over a full-contrast payoff. See the
                 `.display` block in globals.css.

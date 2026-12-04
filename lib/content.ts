@@ -96,6 +96,7 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
+  { href: "/internship", label: "Internship" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -715,4 +716,52 @@ export const closingCta = {
       body: "The fastest way to find out is to tell us what you are building and see whether our answer sounds like someone who has done it before.",
     },
   },
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Internship programme                                                       */
+/* -------------------------------------------------------------------------- */
+
+export const internship = {
+  /* Linked from the header, the hero banner, the home section and the footer.
+     One value, so every entry point lands on the same form. */
+  href: "/internship",
+  applyHref: "/internship#apply",
+  banner: "Internship applications are open",
+  heading: { lead: "Learn by shipping.", lit: "Intern with DevSyndicate." },
+  intro:
+    "Our internship puts students on real engineering work — the same stack, reviews, and standards as client projects. Tell us about yourself and the track you want, and we’ll get back to you.",
+  tracks: [
+    {
+      name: "Web Development",
+      body: "Next.js, React, TypeScript, and the APIs behind them.",
+    },
+    {
+      name: "Mobile App Development",
+      body: "Cross-platform apps with Flutter, from screens to store builds.",
+    },
+    {
+      name: "AI & Automation",
+      body: "LLM features, data pipelines, and workflow automation.",
+    },
+    {
+      name: "UI/UX Design",
+      body: "Research, interface design, and design systems in Figma.",
+    },
+  ],
+  steps: [
+    { title: "Apply", body: "Submit the form with your details and chosen track." },
+    { title: "Review", body: "We read every application and shortlist on fit." },
+    { title: "Conversation", body: "A short call or task to understand how you work." },
+    { title: "Onboard", body: "Shortlisted students join a team and start building." },
+  ],
+  yearsOfStudy: [
+    "1st year",
+    "2nd year",
+    "3rd year",
+    "4th year",
+    "Postgraduate",
+    "Recent graduate",
+  ],
+  cta: { label: "Apply for internship", href: "/internship#apply" },
 } as const;

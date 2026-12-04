@@ -15,17 +15,19 @@ export const metadata = pageMetadata({
   path: "/privacy",
 });
 
-/* Written against what the site actually does: the contact form is the only
-   thing that collects personal data, there is no analytics, and the only
+/* Written against what the site actually does: the contact and internship forms
+   are the only things that collect personal data, there is no analytics, and the only
    cookies are the admin sign-in session. Update this if any of that changes. */
 const body = `
-_Last updated: 18 October 2026_
+_Last updated: 4 December 2026_
 
 This policy explains what information ${site.name} ("we", "us") collects when you use ${site.url.replace("https://", "")} (the "Site"), how we use it, and the choices you have.
 
 ## Information we collect
 
 **Information you give us.** When you send an enquiry through the contact form we receive your name, email address, and message, plus your company and area of interest if you provide them. We also record which page you sent the form from.
+
+**Internship applications.** When you apply through the internship form we receive your name, email address, phone number, college, degree and year of study, chosen track, your message, and any portfolio or resume links you include. We use these only to assess your application and contact you about it.
 
 **Information collected automatically.** Like most websites, our hosting provider keeps standard server logs — IP address, browser type, the pages requested, and the time of the request — for security and to keep the Site running. We do not use analytics, advertising, or tracking cookies.
 
@@ -43,7 +45,7 @@ We do not sell your personal information, and we do not use it for marketing unl
 
 We share information only with service providers that help us run the Site, and only as far as they need it:
 
-- **Resend** — delivers contact-form enquiries to our inbox.
+- **Resend** — delivers contact-form enquiries and internship applications to our inbox.
 - **Supabase** — stores the Site's blog content and admin accounts.
 - **Our hosting provider** — serves the Site and keeps the server logs described above.
 

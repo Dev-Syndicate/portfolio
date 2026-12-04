@@ -3,6 +3,7 @@ import { Values } from "@/components/sections/values";
 import { ServicesOverview } from "@/components/sections/services-overview";
 import { TechnologyStrip } from "@/components/sections/technology-strip";
 import { ProcessStrip } from "@/components/sections/process-strip";
+import { InternshipCta } from "@/components/sections/internship-cta";
 import { ContactCta } from "@/components/sections/contact-cta";
 
 /* ---------------------------------------------------------------------------
@@ -14,6 +15,7 @@ import { ContactCta } from "@/components/sections/contact-cta";
      Services        centred head + bento grid    — what we build
      Technology      centred, constellation field — what we build it with
      Process         pinned horizontal pipeline   — how it runs
+     Internship      asymmetric split, lit panel  — join us (students)
      Close           one lit panel                — the ask
 
    The FAQ used to sit between Process and Close, answering objections. It was
@@ -38,6 +40,7 @@ export default function Home() {
       <ServicesOverview />
       <TechnologyStrip />
       <ProcessStrip />
+      <InternshipCta />
       <ContactCta />
     </>
   );
