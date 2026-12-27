@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 
-import { careers } from "@/lib/content";
+import { careers, studentProjects } from "@/lib/content";
 import { Bloom } from "@/components/ui/bloom";
 import { Chip } from "@/components/ui/chip";
 import { Reveal } from "@/components/ui/reveal";
@@ -15,7 +15,8 @@ const internship = careers.internship;
  * An asymmetric split — the pitch and the Apply button on the left, the four
  * tracks on the right — so it doesn't share a shape with the single centred
  * panel of the close that follows it. Anchored at `#internship`. Both buttons
- * open /careers with the internship form already selected.
+ * open /careers with the internship form already selected; a text link below
+ * them points students at /student-projects.
  */
 export function InternshipCta() {
   return (
@@ -59,6 +60,19 @@ export function InternshipCta() {
                     Programme details
                   </Link>
                 </div>
+
+                {/* The other student offer — this band is where students already
+                    are on the home page, so it carries the link to /student-projects. */}
+                <Link
+                  href={studentProjects.href}
+                  className="group inline-flex items-center gap-2 border-b border-primary/40 pb-1 text-sm font-medium text-foreground transition-colors hover:border-primary"
+                >
+                  {studentProjects.homeLink}
+                  <ArrowRight
+                    aria-hidden
+                    className="size-4 text-primary transition-transform duration-[var(--duration-base)] ease-out-soft group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
+                  />
+                </Link>
               </div>
 
               <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:self-center">

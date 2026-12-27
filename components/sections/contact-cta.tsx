@@ -26,9 +26,12 @@ type SplitHeading = { lead: string; lit: string };
 export function ContactCta({
   heading = closingCta.heading,
   body = closingCta.body,
+  button = closingCta.button,
 }: {
   heading?: SplitHeading | string;
   body?: string;
+  /** Overrides the ask — e.g. /student-projects deep-links the contact form. */
+  button?: { label: string; href: string };
 } = {}) {
   const split = typeof heading === "string" ? null : heading;
 
@@ -66,10 +69,10 @@ export function ContactCta({
 
               <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
                 <Link
-                  href={closingCta.button.href}
+                  href={button.href}
                   className={buttonVariants({ size: "lg" })}
                 >
-                  {closingCta.button.label}
+                  {button.label}
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
 

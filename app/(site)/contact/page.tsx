@@ -1,6 +1,6 @@
 import { Mail, MessageSquare, ShieldCheck } from "lucide-react";
 
-import { seo, site } from "@/lib/content";
+import { seo, site, STUDENT_PROJECT_INTEREST } from "@/lib/content";
 import { pageMetadata, webPageSchema, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
@@ -67,7 +67,21 @@ const details = [
   },
 ];
 
-export default function ContactPage() {
+/* `?interest=` slugs that preselect the form's "What do you need?" select.
+   Unknown values fall back to "Not sure yet". */
+const interestBySlug: Record<string, string> = {
+  "student-project": STUDENT_PROJECT_INTEREST,
+};
+
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const { interest } = await searchParams;
+  const defaultInterest =
+    typeof interest === "string" ? (interestBySlug[interest] ?? "") : "";
+
   return (
     <>
       <JsonLd
@@ -95,7 +109,7 @@ export default function ContactPage() {
               thing the page is for, so it gets the light. */}
           <Reveal>
             <Bloom from="tl" soft={false} className="p-7 sm:p-10">
-              <ContactForm />
+              <ContactForm defaultInterest={defaultInterest} />
             </Bloom>
           </Reveal>
 

@@ -805,3 +805,136 @@ export const careers = {
     noticePeriods: ["Immediate", "15 days", "30 days", "60 days", "90 days"],
   },
 } as const;
+
+/* -------------------------------------------------------------------------- */
+/* Student projects — academic project builds for college students           */
+/* -------------------------------------------------------------------------- */
+
+/* Value the contact form's "What do you need?" select uses for this offer.
+   `?interest=student-project` on /contact preselects it. */
+export const STUDENT_PROJECT_INTEREST = "Student / college project";
+
+export const studentProjects = {
+  /* Deliberately not in `nav`: the site's positioning is B2B, so this page is
+     reached from the home internship band, the footer, and direct links
+     (Instagram, college groups) instead. Listed by hand in the sitemap. */
+  href: "/student-projects",
+  /* No published pricing — every price is quoted after scoping, so each
+     package ends in an enquiry rather than a number. */
+  contactHref: "/contact?interest=student-project",
+  contactLabel: "Contact us for prices",
+  homeLink: "Need a college project built? See student projects",
+  eyebrow: "Student projects",
+  heading: { lead: "Your college project,", lit: "built with you." },
+  intro:
+    "Mini projects, final-year projects, and custom builds for college students — engineered on the same stack and standards as our client work, and handed over with everything you need to understand, present, and defend it.",
+
+  areas: {
+    heading: { lead: "What we can", lit: "build for you." },
+    intro:
+      "Pick an area, bring your own topic, or ask us to suggest one that suits your course.",
+    items: [
+      {
+        name: "Web Applications",
+        body: "Full-stack web apps with a real database, login, and dashboards — built in React, Next.js, and Node.",
+      },
+      {
+        name: "Mobile Apps",
+        body: "Cross-platform Android and iOS apps in Flutter, from screens and navigation to a working backend.",
+      },
+      {
+        name: "AI & Machine Learning",
+        body: "Chatbots, recommendation, classification, and LLM-powered features — with the model explained, not hidden.",
+      },
+      {
+        name: "Management Systems",
+        body: "Inventory, billing, attendance, library, and booking systems — the classic project, done properly.",
+      },
+      {
+        name: "Automation & APIs",
+        body: "Integrations, scrapers, bots, and workflow automation that connect real services together.",
+      },
+      {
+        name: "UI/UX Design",
+        body: "Research, wireframes, and polished interface designs in Figma, ready to present or to build.",
+      },
+    ],
+  },
+
+  packages: {
+    heading: { lead: "Packages and", lit: "pricing." },
+    intro:
+      "Every project is scoped before it is priced, so the quote matches what you actually need. Tell us your topic and deadline and we’ll come back with a price.",
+    priceNote: "Price on request",
+    items: [
+      {
+        name: "Mini Project",
+        blurb: "For semester and lab projects — a focused application that solves one clear problem.",
+        includes: [
+          "Working source code",
+          "Project report",
+          "Setup and run guide",
+          "Code walkthrough session",
+        ],
+      },
+      {
+        name: "Final-Year Project",
+        blurb: "For major and final-year projects — a complete system with a database, a real problem, and a polished interface.",
+        featured: true,
+        includes: [
+          "Everything in Mini Project",
+          "Presentation slides",
+          "Architecture, UML, and ER diagrams",
+          "Viva preparation session",
+        ],
+      },
+      {
+        name: "Custom Project",
+        blurb: "Your own idea, or your college’s exact specification — scoped with you before any work starts.",
+        includes: [
+          "Topic and scope discussion",
+          "Feature list agreed up front",
+          "Report in your college’s format",
+          "Same handover as Final-Year",
+        ],
+      },
+    ],
+  },
+
+  steps: {
+    heading: { lead: "How it", lit: "works." },
+    items: [
+      { title: "Share your topic", body: "Tell us your course, your idea or requirements, and your deadline." },
+      { title: "Get a quote", body: "We scope the project with you and send a price before any work starts." },
+      { title: "Build with check-ins", body: "You see progress as it’s built and can ask questions along the way." },
+      { title: "Handover", body: "Code, documents, and a walkthrough so you can explain every part of it." },
+    ],
+  },
+
+  faq: {
+    heading: "Common questions.",
+    items: [
+      {
+        q: "How much does a project cost?",
+        a: "It depends on the scope — the area, the features, and the documents you need. Contact us with your topic and we’ll send a quote before you commit to anything.",
+      },
+      {
+        q: "Can I choose my own topic?",
+        a: "Yes. Bring your own idea or your college’s specification, or ask us to suggest topics that fit your course and timeline.",
+      },
+      {
+        q: "Will I understand the project?",
+        a: "That’s the point of the handover. We walk you through the code and the architecture so you can present it and answer questions about it yourself.",
+      },
+      {
+        q: "How long does it take?",
+        a: "It depends on the project. We agree a delivery date with you as part of the quote, so you know before you start.",
+      },
+    ],
+  },
+
+  close: {
+    heading: "Have a project topic in mind?",
+    body: "Tell us your course, your idea, and your deadline. We’ll come back with what it takes and what it costs.",
+  },
+} as const;

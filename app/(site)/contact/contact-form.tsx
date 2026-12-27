@@ -4,7 +4,7 @@ import { useActionState, useId } from "react";
 import { ArrowRight, CircleAlert, CircleCheck, Loader2 } from "lucide-react";
 
 import { submitContact, type ContactState } from "./actions";
-import { services } from "@/lib/content";
+import { services, STUDENT_PROJECT_INTEREST } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -18,7 +18,12 @@ const fieldBase = cn(
   "focus:border-primary focus:outline-none",
 );
 
-export function ContactForm() {
+export function ContactForm({
+  defaultInterest = "",
+}: {
+  /** Preselected "What do you need?" value, from `?interest=` on /contact. */
+  defaultInterest?: string;
+} = {}) {
   const [state, formAction, pending] = useActionState(
     submitContact,
     initialState,
@@ -77,6 +82,7 @@ export function ContactForm() {
             id={`${id}-interest`}
             name="interest"
             labelledBy={`${id}-interest-label`}
+            defaultValue={defaultInterest}
             options={[
               { value: "", label: "Not sure yet" },
               ...services.items.map((service) => ({
@@ -86,6 +92,7 @@ export function ContactForm() {
                 value: service.name,
                 label: service.name,
               })),
+              { value: STUDENT_PROJECT_INTEREST, label: STUDENT_PROJECT_INTEREST },
             ]}
             className={fieldBase}
           />

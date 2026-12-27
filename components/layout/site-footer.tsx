@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { nav, seo, services, site } from "@/lib/content";
+import { nav, seo, services, site, studentProjects } from "@/lib/content";
 import { MarkLockup } from "@/components/ui/mark";
 
 const instagramUrl =
@@ -92,7 +92,16 @@ type FooterLink = {
 /* Three link columns, described as data so the markup below stays one loop and
    the hairline dividers can be placed by index rather than by hand. */
 const columns: { id: string; label: string; links: readonly FooterLink[] }[] = [
-  { id: "site", label: "Site", links: nav.map((n) => ({ ...n })) },
+  {
+    id: "site",
+    label: "Site",
+    /* Student Projects is off the main nav (the header speaks to businesses),
+       so the footer is where it gets a permanent link. */
+    links: [
+      ...nav.map((n) => ({ ...n })),
+      { label: "Student Projects", href: studentProjects.href },
+    ],
+  },
   { id: "build", label: "What we build", links: build },
   {
     id: "reach",
