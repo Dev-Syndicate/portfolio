@@ -9,7 +9,7 @@ import { ContactCta } from "@/components/sections/contact-cta";
 
 // Kept ≤160 chars for the search snippet; the full positioning is in the page body.
 const description =
-  "DevSyndicate (DS) is a software company that builds systems to solve operational problems — cutting manual work and connecting the tools a business runs on.";
+  "DevSyndicate (DS) is a software company that builds systems to solve operational problems, cutting manual work and connecting the tools a business runs on.";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -29,7 +29,7 @@ export default function AboutPage() {
         data={[
           webPageSchema({
             path: "/about",
-            name: "About — DevSyndicate",
+            name: "About | DevSyndicate",
             description,
           }),
           breadcrumbSchema([

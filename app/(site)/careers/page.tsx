@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { ApplicationTabs } from "./application-tabs";
 
 const description =
-  "Careers at DevSyndicate — apply for a full-time role or an internship in web development, mobile apps, AI & automation, and UI/UX design.";
+  "Careers at DevSyndicate: apply for a full-time role or an internship in web development, mobile apps, AI & automation, and UI/UX design.";
 
 export const metadata = pageMetadata({
   title: "Careers",
@@ -41,7 +41,7 @@ export default async function CareersPage({
         data={[
           webPageSchema({
             path: "/careers",
-            name: "Careers — DevSyndicate",
+            name: "Careers | DevSyndicate",
             description,
           }),
           breadcrumbSchema([

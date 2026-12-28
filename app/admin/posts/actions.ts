@@ -145,7 +145,7 @@ export async function createPost(
     return {
       error:
         error.code === "23505"
-          ? "That slug is already taken — choose another."
+          ? "That slug is already taken. Choose another."
           : "Could not save the post.",
     };
   }
@@ -204,7 +204,7 @@ export async function updatePost(
     return {
       error:
         error.code === "23505"
-          ? "That slug is already taken — choose another."
+          ? "That slug is already taken. Choose another."
           : "Could not update the post.",
     };
   }

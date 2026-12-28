@@ -31,7 +31,7 @@ You may browse the Site and share links to it. You agree not to:
 
 ## Intellectual property
 
-The Site's content — including text, articles, graphics, logos, and the ${site.name} name and mark — belongs to us or our licensors and is protected by copyright and trademark law. You may quote short excerpts with attribution and a link back. Anything beyond that needs our written permission.
+The Site's content (including text, articles, graphics, logos, and the ${site.name} name and mark) belongs to us or our licensors and is protected by copyright and trademark law. You may quote short excerpts with attribution and a link back. Anything beyond that needs our written permission.
 
 ## Our services
 
@@ -77,7 +77,7 @@ export default function TermsPage() {
         data={[
           webPageSchema({
             path: "/terms",
-            name: `Terms & Conditions — ${site.name}`,
+            name: `Terms & Conditions | ${site.name}`,
             description,
           }),
           breadcrumbSchema([

@@ -32,7 +32,7 @@ This policy explains what information ${site.name} ("we", "us") collects when yo
 
 **Job applications.** When you apply for a role through the careers page we receive your name, email address, phone number, the role, your experience, current city, current company and notice period if you provide them, your message, and your resume and portfolio links. We use these only to assess your application and contact you about it.
 
-**Information collected automatically.** Like most websites, our hosting provider keeps standard server logs — IP address, browser type, the pages requested, and the time of the request — for security and to keep the Site running. We do not use analytics, advertising, or tracking cookies.
+**Information collected automatically.** Like most websites, our hosting provider keeps standard server logs (IP address, browser type, the pages requested, and the time of the request) for security and to keep the Site running. We do not use analytics, advertising, or tracking cookies.
 
 **Cookies.** The public Site sets no cookies. Cookies are used only to keep our own team signed in to the admin area.
 
@@ -48,9 +48,9 @@ We do not sell your personal information, and we do not use it for marketing unl
 
 We share information only with service providers that help us run the Site, and only as far as they need it:
 
-- **Resend** — delivers contact-form enquiries and job and internship applications to our inbox.
-- **Supabase** — stores the Site's blog content and admin accounts.
-- **Our hosting provider** — serves the Site and keeps the server logs described above.
+- **Resend**: delivers contact-form enquiries and job and internship applications to our inbox.
+- **Supabase**: stores the Site's blog content and admin accounts.
+- **Our hosting provider**: serves the Site and keeps the server logs described above.
 
 These providers may process data outside your country. We may also disclose information if required by law or to protect our rights, users, or the public.
 
@@ -64,7 +64,7 @@ We use reasonable technical and organisational measures to protect your informat
 
 ## Your rights
 
-Depending on where you live — including under India's Digital Personal Data Protection Act, 2023 and the EU/UK GDPR — you may have the right to access, correct, or delete your personal information, to withdraw consent, or to object to how we use it. To make a request, email us at [${site.email}](mailto:${site.email}). We will respond within a reasonable time.
+Depending on where you live (including under India's Digital Personal Data Protection Act, 2023 and the EU/UK GDPR), you may have the right to access, correct, or delete your personal information, to withdraw consent, or to object to how we use it. To make a request, email us at [${site.email}](mailto:${site.email}). We will respond within a reasonable time.
 
 ## Children
 
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
         data={[
           webPageSchema({
             path: "/privacy",
-            name: `Privacy Policy — ${site.name}`,
+            name: `Privacy Policy | ${site.name}`,
             description,
           }),
           breadcrumbSchema([

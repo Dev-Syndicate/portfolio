@@ -58,7 +58,7 @@ export async function submitContact(
 
   // Silently accept-and-drop spam so bots get no signal.
   if (website) {
-    return { status: "success", message: "Thanks — we've got your message." };
+    return { status: "success", message: "Thanks, we've got your message." };
   }
 
   if (!RESEND_API_KEY) {
@@ -67,7 +67,7 @@ export async function submitContact(
     return {
       status: "error",
       message:
-        `Our form isn't connected yet — please email ${site.email} directly and we'll pick it up from there.`,
+        `Our form isn't connected yet. Please email ${site.email} directly and we'll pick it up from there.`,
     };
   }
 
@@ -76,7 +76,7 @@ export async function submitContact(
     const resend = new Resend(RESEND_API_KEY);
 
     const subject = headerSafe(
-      `New enquiry — ${name}${interest ? ` (${interest})` : ""}`,
+      `New enquiry: ${name}${interest ? ` (${interest})` : ""}`,
     );
 
     const html = `
@@ -84,10 +84,10 @@ export async function submitContact(
       <table cellpadding="6" style="border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px">
         <tr><td><strong>Name</strong></td><td>${escapeHtml(name)}</td></tr>
         <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
-        <tr><td><strong>Company</strong></td><td>${escapeHtml(company) || "—"}</td></tr>
-        <tr><td><strong>Interest</strong></td><td>${escapeHtml(interest) || "—"}</td></tr>
+        <tr><td><strong>Company</strong></td><td>${escapeHtml(company) || "-"}</td></tr>
+        <tr><td><strong>Interest</strong></td><td>${escapeHtml(interest) || "-"}</td></tr>
         <tr><td valign="top"><strong>Message</strong></td><td>${escapeHtml(message).replace(/\n/g, "<br>")}</td></tr>
-        <tr><td><strong>Submitted from</strong></td><td>${escapeHtml(referer ?? "—")}</td></tr>
+        <tr><td><strong>Submitted from</strong></td><td>${escapeHtml(referer ?? "-")}</td></tr>
       </table>
     `.trim();
 
@@ -114,6 +114,6 @@ export async function submitContact(
   return {
     status: "success",
     message:
-      "Thanks — we've got it. We'll read it properly and come back to you with a considered reply.",
+      "Thanks, we've got it. We'll read it properly and come back to you with a considered reply.",
   };
 }

@@ -13,7 +13,7 @@ import { Process } from "@/components/sections/process";
 import { ContactCta } from "@/components/sections/contact-cta";
 
 const description =
-  "Digital products, business applications, ERP and CRM systems, integrations and APIs, AI systems, and automation — engineered around the business outcome, not the tech stack.";
+  "Digital products, business applications, ERP and CRM systems, integrations and APIs, AI systems, and automation, engineered around the business outcome, not the tech stack.";
 
 export const metadata = pageMetadata({
   title: "Services",
@@ -47,7 +47,7 @@ export default function ServicesPage() {
         data={[
           webPageSchema({
             path: "/services",
-            name: "Services — DevSyndicate",
+            name: "Services | DevSyndicate",
             description,
           }),
           breadcrumbSchema([
@@ -63,7 +63,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="Services"
         title={{ lead: "Six layers,", lit: "one business." }}
-        intro="Ordered from the surface your customers see to the work that runs with nobody watching. Most engagements touch two or three of them — this is how we talk about all six."
+        intro="Ordered from the surface your customers see to the work that runs with nobody watching. Most engagements touch two or three of them. This is how we talk about all six."
       />
 
       <Services />

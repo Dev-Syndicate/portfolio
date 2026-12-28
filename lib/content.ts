@@ -22,7 +22,7 @@ export const site = {
      search snippet, OG/Twitter, schema, and footer. Leads with the operational
      positioning so the snippet matches the hero. */
   promise:
-    "DevSyndicate is a software development company that builds software systems to solve operational problems for organisations — using software, AI, and automation to remove manual work, connect disconnected tools, and streamline how a business runs.",
+    "DevSyndicate is a software development company that builds software systems to solve operational problems for organisations, using software, AI, and automation to remove manual work, connect disconnected tools, and streamline how a business runs.",
   email: "contact@devsyndicate.in",
   /* Canonical domain. Everything SEO (canonicals, sitemap, robots, OG)
      resolves from this one value. It must match where the live host actually
@@ -45,7 +45,7 @@ export const seo = {
      is the fuller brand statement used for schema, OG-nothing, and the footer,
      and is deliberately longer than a snippet should be. */
   metaDescription:
-    "DevSyndicate builds software, AI, and automation that solve real operational problems — removing manual work and connecting the tools a business runs on.",
+    "DevSyndicate builds software, AI, and automation that solve real operational problems, removing manual work and connecting the tools a business runs on.",
 
   /* Every way people spell or shorten the brand. Google uses Organization
      `alternateName` to understand these all refer to one entity, which is what
@@ -131,7 +131,7 @@ export const hero = {
      Syndicate". */
   statement: {
     headline: { lead: "We build", lit: "what your business needs." },
-    body: "DevSyndicate engineers software, AI, and automation that help businesses work better. From digital products and custom software to intelligent systems and connected workflows, we build technology around your needs — with purpose, precision, and permanence.",
+    body: "DevSyndicate engineers software, AI, and automation that help businesses work better. From digital products and custom software to intelligent systems and connected workflows, we build technology around your needs, with purpose, precision, and permanence.",
   },
 } as const;
 
@@ -154,7 +154,7 @@ export const trust = {
     {
       icon: "layers",
       title: "Scales with you",
-      body: "Built to absorb more volume, more users, more process — without a rebuild. A good quarter should never turn into an engineering emergency.",
+      body: "Built to absorb more volume, more users, more process, without a rebuild. A good quarter should never turn into an engineering emergency.",
     },
     {
       icon: "database",
@@ -164,7 +164,7 @@ export const trust = {
     {
       icon: "shield",
       title: "Quietly reliable",
-      body: "Typed, tested, reviewed code that just keeps running — and that the next developer, ours or yours, can open without wincing.",
+      body: "Typed, tested, reviewed code that just keeps running, and that the next developer, ours or yours, can open without wincing.",
     },
     {
       icon: "gauge",
@@ -248,7 +248,7 @@ export const services = {
       title: "Platforms & Web Applications",
       audience:
         "For businesses that need people to log in, work, manage, or interact.",
-      body: "We build custom web platforms that turn business processes into software — from dashboards and customer portals to internal tools and workflow-based applications.",
+      body: "We build custom web platforms that turn business processes into software, from dashboards and customer portals to internal tools and workflow-based applications.",
       includes: [
         "Customer portals",
         "Admin dashboards",
@@ -269,7 +269,7 @@ export const services = {
       title: "ERP, CRM & Operational Systems",
       audience:
         "For businesses that need their operations connected in one place.",
-      body: "We engineer systems that bring customers, teams, data, processes, and day-to-day operations together — replacing disconnected tools and manual workflows with one coordinated system.",
+      body: "We engineer systems that bring customers, teams, data, processes, and day-to-day operations together, replacing disconnected tools and manual workflows with one coordinated system.",
       includes: [
         "ERP systems",
         "CRM systems",
@@ -309,7 +309,7 @@ export const services = {
       name: "AI Systems",
       title: "AI & Intelligent Systems",
       audience:
-        "For businesses looking to put AI to work — not just add an AI feature.",
+        "For businesses looking to put AI to work, not just add an AI feature.",
       body: "We integrate AI into existing products and build standalone intelligent systems that can understand information, assist teams, automate decisions, and interact with customers.",
       includes: [
         "AI features in existing applications",
@@ -365,7 +365,7 @@ export const technology = {
     eyebrow: "The stack",
     heading: "Six areas. One standard.",
     intro:
-      "We choose technology around the problem — guided by what the solution actually requires. Our engineering covers the core layers needed to build, connect, and scale modern digital systems.",
+      "We choose technology around the problem, guided by what the solution actually requires. Our engineering covers the core layers needed to build, connect, and scale modern digital systems.",
     cta: { label: "How we choose", href: "/services" },
   },
 
@@ -401,7 +401,7 @@ export const technology = {
       id: "backend",
       icon: "server",
       title: "Backend Engineering",
-      outcome: "The engine room — secure, and built to grow.",
+      outcome: "The engine room: secure, and built to grow.",
       stack: ["Node.js", "Express", "Django", "FastAPI"],
       impact:
         "A reliable backend keeps your business running smoothly by handling data securely, supporting future expansion, and enabling advanced business functionality.",
@@ -465,7 +465,7 @@ export const process = {
        states the shape of the whole process so the five stages arrive as parts
        of something rather than as a list. It fades out as the pipeline moves,
        so it never competes with the stages for attention. */
-    lead: "We start by understanding the problem, define what the solution needs to achieve, then design, build, and verify it against those goals. Every stage has a purpose, a clear outcome, and a point of validation — so you always know what we’re building and why.",
+    lead: "We start by understanding the problem, define what the solution needs to achieve, then design, build, and verify it against those goals. Every stage has a purpose, a clear outcome, and a point of validation, so you always know what we’re building and why.",
     cta: { label: "What happens at each stage", href: "/services" },
     /* Closes the process block: what holds true at every stage, rather than
        another paragraph. It sits under the pipeline as a single quiet row, so
@@ -510,7 +510,7 @@ export const process = {
       title: "Verify",
       /* PRD: Lighthouse 95+, Accessibility 100, SEO 100, Best Practices 100 */
       question: "Does it meet the standard?",
-      body: "Performance, accessibility, SEO, and best-practice audits run before launch, against a Lighthouse target we agree with you up front — not after the site is already live.",
+      body: "Performance, accessibility, SEO, and best-practice audits run before launch, against a Lighthouse target we agree with you up front, not after the site is already live.",
     },
     {
       title: "Support",
@@ -537,7 +537,7 @@ export const about = {
     lit: "Purpose",
     lead: "before product.",
     intro:
-      "We start with what a business actually needs, then decide what to build — and whether it needs building at all.",
+      "We start with what a business actually needs, then decide what to build, and whether it needs building at all.",
   },
 
   /* Vision is the distant state, mission is the present act. The section
@@ -548,7 +548,7 @@ export const about = {
     label: "Our Vision",
     statement: "A world where technology is built with purpose.",
     body: [
-      "We envision a future where technology is created because it is needed — not simply because it can be built.",
+      "We envision a future where technology is created because it is needed, not simply because it can be built.",
       "Where businesses use technology to solve meaningful problems, create lasting value, and improve the way people work, while avoiding unnecessary complexity and digital waste.",
     ],
   },
@@ -582,7 +582,7 @@ export const about = {
       },
       {
         title: "The right technology",
-        body: "We choose technology based on what the problem requires — balancing capability, complexity, cost, performance, and long-term maintainability rather than following trends for their own sake.",
+        body: "We choose technology based on what the problem requires, balancing capability, complexity, cost, performance, and long-term maintainability rather than following trends for their own sake.",
       },
       {
         title: "Simplicity where it matters",
@@ -594,7 +594,7 @@ export const about = {
       },
       {
         title: "Responsible by design",
-        body: "We consider the broader cost of what we build — from infrastructure and digital resources to the use of AI. Technology should create meaningful value without unnecessary complexity or waste.",
+        body: "We consider the broader cost of what we build, from infrastructure and digital resources to the use of AI. Technology should create meaningful value without unnecessary complexity or waste.",
       },
     ],
   },
@@ -612,7 +612,7 @@ export const whyUs = {
      arbitrary place. Section heads that are already short are set whole. */
   heading: "Deliberate by principle.",
   intro:
-    "Four values guide how we think, build, and deliver — keeping every decision purposeful, practical, and built to last.",
+    "Four values guide how we think, build, and deliver, keeping every decision purposeful, practical, and built to last.",
   /* Order is load-bearing: the section renders these into a 2×2 whose cards are
      each lit from the corner facing the middle, so index 0 is top-left and
      index 3 is bottom-right. Reordering these reorders the grid, not the
@@ -629,12 +629,12 @@ export const whyUs = {
          grid should never share a glyph. */
       icon: "shield",
       title: "Built to last",
-      body: "Simple, maintainable systems designed to stay useful beyond launch — easy to understand, adapt, and evolve as your business grows.",
+      body: "Simple, maintainable systems designed to stay useful beyond launch: easy to understand, adapt, and evolve as your business grows.",
     },
     {
       icon: "search",
       title: "Measured, not claimed",
-      body: "Performance, accessibility, SEO and best practice audited with Lighthouse before launch — against numbers you can re-run yourself.",
+      body: "Performance, accessibility, SEO and best practice audited with Lighthouse before launch, against numbers you can re-run yourself.",
     },
     {
       icon: "layers",
@@ -671,7 +671,7 @@ export const faq = {
          opens with, and the honest answer sometimes talks the client out of
          an app entirely — which is the point. */
       q: "Do you build native iOS and Android apps?",
-      a: "We build in Flutter, which compiles to genuinely native iOS and Android from one codebase — so you fund one build rather than two, and both stores stay in step. If what you actually need is your website working offline on a phone, we will say so rather than sell you an app you do not need.",
+      a: "We build in Flutter, which compiles to genuinely native iOS and Android from one codebase, so you fund one build rather than two, and both stores stay in step. If what you actually need is your website working offline on a phone, we will say so rather than sell you an app you do not need.",
     },
     {
       q: "How do you know it will be fast?",
@@ -683,7 +683,7 @@ export const faq = {
     },
     {
       q: "And on a phone?",
-      a: "Properly, yes. The small screen is designed first as a case in its own right — never squeezed down from a desktop layout once the real work is finished.",
+      a: "Properly, yes. The small screen is designed first as a case in its own right, never squeezed down from a desktop layout once the real work is finished.",
     },
     {
       q: "So how do we start?",
@@ -700,7 +700,7 @@ export const closingCta = {
   /* PRD-COPY — the canonical close, used on the home page only. */
   heading: { lead: "Let's fix the part", lit: "that keeps breaking." },
   headingPlain: "Let's fix the part that keeps breaking.",
-  body: "Tell us where the work gets stuck. We’ll come back with an honest read on what it takes to unstick it — including the parts you can skip.",
+  body: "Tell us where the work gets stuck. We’ll come back with an honest read on what it takes to unstick it, including the parts you can skip.",
   button: { label: "Start the conversation", href: "/contact" },
 
   /* Per-page closes. The same two sentences repeated at the foot of every
@@ -709,7 +709,7 @@ export const closingCta = {
   variants: {
     services: {
       heading: "Not sure which of these you need?",
-      body: "Tell us the outcome you are after and we will tell you what it actually takes — including the parts you can skip.",
+      body: "Tell us the outcome you are after and we will tell you what it actually takes, including the parts you can skip.",
     },
     about: {
       heading: "Think we would be a good fit?",
@@ -730,12 +730,12 @@ export const careers = {
      `applyHref` deep-links to one form, already toggled open. */
   href: "/careers",
   applyHref: (kind: ApplicationKind) => `/careers?apply=${kind}#apply`,
-  banner: "We’re hiring — jobs & internships open",
+  banner: "We’re hiring: jobs & internships open",
   heading: { lead: "Build what matters.", lit: "Careers at DevSyndicate." },
   intro:
-    "Join us full-time or as an intern. Either way you work on real engineering — the same stack, reviews, and standards as client projects. Pick the form that fits you and tell us about yourself.",
+    "Join us full-time or as an intern. Either way you work on real engineering: the same stack, reviews, and standards as client projects. Pick the form that fits you and tell us about yourself.",
   steps: [
-    { title: "Apply", body: "Submit the form that fits you — job or internship." },
+    { title: "Apply", body: "Submit the form that fits you: job or internship." },
     { title: "Review", body: "We read every application and shortlist on fit." },
     { title: "Conversation", body: "A short call or task to understand how you work." },
     { title: "Onboard", body: "Selected applicants join a team and start building." },
@@ -750,7 +750,7 @@ export const careers = {
     banner: "Internship applications are open",
     heading: { lead: "Learn by shipping.", lit: "Intern with DevSyndicate." },
     intro:
-      "Our internship puts students on real engineering work — the same stack, reviews, and standards as client projects. Tell us about yourself and the track you want, and we’ll get back to you.",
+      "Our internship puts students on real engineering work: the same stack, reviews, and standards as client projects. Tell us about yourself and the track you want, and we’ll get back to you.",
     tracks: [
       {
         name: "Web Development",

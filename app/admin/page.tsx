@@ -7,7 +7,7 @@ import { AdminShell } from "./admin-shell";
 import { Button } from "@/components/ui/button";
 
 function formatDate(iso: string | null) {
-  if (!iso) return "—";
+  if (!iso) return "-";
   return new Date(iso).toLocaleDateString("en-GB", {
     year: "numeric",
     month: "short",

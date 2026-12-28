@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     // Kept under ~60 chars so it isn't truncated or flagged as too long. The
     // longer "Building Digital Experiences…" strapline lives in the hero copy,
     // not the title tag.
-    default: `${site.name} — ${seo.tagline}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | ${seo.tagline}`,
+    template: `%s | ${site.name}`,
   },
   // Search-snippet description (≤160). site.promise is the fuller brand
   // statement and stays reserved for schema/footer.
@@ -54,14 +54,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en",
     url: site.url,
-    title: `${site.name} — ${seo.tagline}`,
+    title: `${site.name} | ${seo.tagline}`,
     description: seo.metaDescription,
     // OG image URL + alt come from app/opengraph-image.tsx (file convention),
     // which exports `alt` — no manual image entry needed here.
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${seo.tagline}`,
+    title: `${site.name} | ${seo.tagline}`,
     description: seo.metaDescription,
   },
   robots: {

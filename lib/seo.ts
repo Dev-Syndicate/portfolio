@@ -13,7 +13,7 @@ export function pageMetadata(opts: {
   path: string;
   keywords?: string[];
 }): Metadata {
-  const fullTitle = `${opts.title} — ${site.name}`;
+  const fullTitle = `${opts.title} | ${site.name}`;
   return {
     title: opts.title,
     description: opts.description,
@@ -162,7 +162,7 @@ export function servicesSchema(
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Services — DevSyndicate",
+    name: "Services | DevSyndicate",
     itemListElement: services.map((s, i) => ({
       "@type": "ListItem",
       position: i + 1,

@@ -64,7 +64,7 @@ export function PostEditor({ post }: { post?: Post }) {
       return;
     }
     if (file.size > MAX_BYTES) {
-      setUploadError("Image is over 8 MB — please use a smaller file.");
+      setUploadError("Image is over 8 MB. Please use a smaller file.");
       return;
     }
     setUploadError(null);
@@ -97,7 +97,7 @@ export function PostEditor({ post }: { post?: Post }) {
         // schema.sql (which creates the bucket) hasn't been run yet.
         setUploadError(
           /bucket/i.test(error.message)
-            ? "Storage bucket not found — run supabase/schema.sql first."
+            ? "Storage bucket not found. Run supabase/schema.sql first."
             : `Upload failed: ${error.message}`,
         );
         return;
@@ -122,7 +122,7 @@ export function PostEditor({ post }: { post?: Post }) {
         <label htmlFor="title" className={label}>
           Title{" "}
           <span className="font-normal text-muted-foreground">
-            (the article headline — shown on the blog card and at the top of
+            (the article headline, shown on the blog card and at the top of
             the post)
           </span>
         </label>
@@ -140,7 +140,7 @@ export function PostEditor({ post }: { post?: Post }) {
         <label htmlFor="slug" className={label}>
           Slug{" "}
           <span className="font-normal text-muted-foreground">
-            (URL — leave blank to auto-generate from the title)
+            (URL; leave blank to auto-generate from the title)
           </span>
         </label>
         <input
@@ -231,7 +231,7 @@ export function PostEditor({ post }: { post?: Post }) {
           ) : null}
         </div>
         <p className="text-xs text-muted-foreground">
-          Pick an image to crop it — drag to frame and choose a ratio, or keep
+          Pick an image to crop it. Drag to frame and choose a ratio, or keep
           the original. The article page shows the full image you save here.
         </p>
         {uploadError ? (
@@ -252,7 +252,7 @@ export function PostEditor({ post }: { post?: Post }) {
         <label htmlFor="body" className={label}>
           Body{" "}
           <span className="font-normal text-muted-foreground">
-            (format with the toolbar — bold, headings, lists, quotes, links)
+            (format with the toolbar: bold, headings, lists, quotes, links)
           </span>
         </label>
         {/* The rich editor formats as you type and keeps `body` in Markdown. The
@@ -280,7 +280,7 @@ export function PostEditor({ post }: { post?: Post }) {
       {/* Polaroid-wall card fields — how the post looks pinned on /blog. */}
       <div className="rounded-xl border border-border bg-card/50 p-5">
         <p className="mb-4 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">Blog card</span> — how
+          <span className="font-medium text-foreground">Blog card</span>: how
           this post appears pinned on the /blog journal wall. Both are optional.
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -303,7 +303,7 @@ export function PostEditor({ post }: { post?: Post }) {
             <label htmlFor="scrawl" className={label}>
               Hand note{" "}
               <span className="font-normal text-muted-foreground">
-                (handwritten scribble at the bottom of the card — leave blank
+                (handwritten scribble at the bottom of the card; leave blank
                 for none)
               </span>
             </label>
@@ -339,8 +339,8 @@ export function PostEditor({ post }: { post?: Post }) {
             labelledBy="status-label"
             defaultValue={post?.status ?? "draft"}
             options={[
-              { value: "draft", label: "Draft — not visible publicly" },
-              { value: "published", label: "Published — live on /blog" },
+              { value: "draft", label: "Draft (not visible publicly)" },
+              { value: "published", label: "Published (live on /blog)" },
             ]}
             className={field}
           />

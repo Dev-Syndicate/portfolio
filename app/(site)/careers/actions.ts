@@ -91,15 +91,15 @@ async function deliver<F extends string>(
     console.error(`[${tag}] RESEND_API_KEY is not set; cannot deliver application.`);
     return {
       status: "error",
-      message: `Our form isn't connected yet — please email your details to ${site.email} and we'll pick it up from there.`,
+      message: `Our form isn't connected yet. Please email your details to ${site.email} and we'll pick it up from there.`,
     };
   }
 
   try {
-    const referer = (await headers()).get("referer") ?? "—";
+    const referer = (await headers()).get("referer") ?? "-";
 
     const cell = ([, value, kind]: Row) => {
-      if (!value) return "—";
+      if (!value) return "-";
       const safe = escapeHtml(value);
       if (kind === "link") return `<a href="${safe}">${safe}</a>`;
       if (kind === "multiline") return safe.replace(/\n/g, "<br>");
@@ -184,12 +184,12 @@ export async function submitInternship(
   if (Object.keys(e).length > 0) return invalid(e);
 
   // Honeypot: silently accept-and-drop spam so bots get no signal.
-  if (get("website")) return { status: "success", message: "Thanks — your application is in." };
+  if (get("website")) return { status: "success", message: "Thanks, your application is in." };
 
   return deliver<InternshipField>(
     "internship",
     "New internship application",
-    `Internship application — ${v.name} (${v.track})`,
+    `Internship application: ${v.name} (${v.track})`,
     v.email,
     [
       ["Name", v.name],
@@ -203,7 +203,7 @@ export async function submitInternship(
       ["Resume", v.resume, "link"],
       ["Why DevSyndicate", v.message, "multiline"],
     ],
-    "Thanks — your internship application is in. We review every one and will get back to you by email.",
+    "Thanks, your internship application is in. We review every one and will get back to you by email.",
   );
 }
 
@@ -242,12 +242,12 @@ export async function submitJob(
 
   if (Object.keys(e).length > 0) return invalid(e);
 
-  if (get("website")) return { status: "success", message: "Thanks — your application is in." };
+  if (get("website")) return { status: "success", message: "Thanks, your application is in." };
 
   return deliver<JobField>(
     "job",
     "New job application",
-    `Job application — ${v.name} (${v.role})`,
+    `Job application: ${v.name} (${v.role})`,
     v.email,
     [
       ["Name", v.name],
@@ -262,6 +262,6 @@ export async function submitJob(
       ["Resume", v.resume, "link"],
       ["About", v.message, "multiline"],
     ],
-    "Thanks — your job application is in. We review every one and will get back to you by email.",
+    "Thanks, your job application is in. We review every one and will get back to you by email.",
   );
 }

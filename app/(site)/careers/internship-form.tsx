@@ -36,7 +36,7 @@ export function InternshipForm() {
         name="resume"
         type="url"
         label="Resume link"
-        placeholder="Google Drive or Dropbox link — set to “anyone with the link”"
+        placeholder="Google Drive or Dropbox link, set to “anyone with the link”"
         error={e.resume}
       />
 
