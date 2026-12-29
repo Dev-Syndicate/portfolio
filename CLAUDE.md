@@ -97,8 +97,13 @@ in `public/<key>.txt` — keep the key constant and that file in sync.
 facts, nav, and the SEO keyword/alternate-name sets. Its header documents hard
 content rules: everything is grounded in `docs/website-content-part1.md` and
 `docs/website-prd-part1.md`; client names, testimonials, metrics, timelines and
-prices are deliberately absent and must not be invented. Copy is en-GB and uses
-curly apostrophes (’) and spaced em dashes ( — ).
+prices are deliberately absent and must not be invented.
+The one exception is `studentProjects` (the `/student-projects` page): its
+starting prices, domains and terms come from the student brochure and must be
+kept in step with it. Copy is en-GB and uses
+curly apostrophes (’). Visible text and metadata use no em dashes: sentences
+use ordinary punctuation, and page titles and schema names use a bar
+("Careers | DevSyndicate"). Code comments are exempt.
 
 `lib/seo.ts` builds all metadata and JSON-LD from `site` + `seo` in content.ts,
 so the canonical domain exists in exactly one place. Use `pageMetadata()` for
@@ -108,8 +113,8 @@ fights over: titles ≤ ~60–70 chars, descriptions 25–160 chars, and sitemap
 slash-less so they match Next's canonicals.
 
 `app/sitemap.ts` builds its page entries from the nav in content.ts, plus a
-hardcoded lists of non-nav pages (`/student-projects`, `/privacy`, `/terms`) and
-the published posts.
+hardcoded list of non-nav pages (`/privacy`, `/terms`) and the published
+posts.
 A new page that isn't in the nav has to be added to that list by hand. The
 legal pages keep their copy inline in their `page.tsx`, not in content.ts.
 
