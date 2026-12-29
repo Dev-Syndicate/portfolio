@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { nav, site, studentProjects } from "@/lib/content";
+import { nav, site } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/posts";
 
 /**
@@ -24,14 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: item.href === "/" ? 1 : 0.8,
   }));
 
-  // Not in the nav, so listed by hand like the legal pages below.
-  const offNav: MetadataRoute.Sitemap = [studentProjects.href].map((path) => ({
-    url: new URL(path, site.url).toString(),
-    lastModified: deployDate,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
   const legal: MetadataRoute.Sitemap = [
     "/privacy",
     "/terms",
@@ -51,5 +43,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...pages, ...offNav, ...legal, ...postEntries];
+  return [...pages, ...legal, ...postEntries];
 }

@@ -12,8 +12,9 @@
  * of prospects. Sections that would normally carry social proof instead lean
  * on commitments the studio can be held to and the visitor can verify.
  *
- * Typography: copy uses curly apostrophes (’) and spaced em dashes ( — ), the
- * same as the JSX literals elsewhere. Spelling is en-GB throughout.
+ * Typography: copy uses curly apostrophes (’), the same as the JSX literals
+ * elsewhere, and no em dashes: sentences use ordinary punctuation and titles
+ * use a bar ("Careers | DevSyndicate"). Spelling is en-GB throughout.
  */
 
 export const site = {
@@ -97,6 +98,9 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
   { href: "/careers", label: "Careers" },
+  /* `short` is the header bar's label between md and lg, where the full
+     six-link row would overflow the capsule. */
+  { href: "/student-projects", label: "Student Projects", short: "Projects" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -807,134 +811,214 @@ export const careers = {
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Student projects — academic project builds for college students           */
+/* Student projects — final year software projects for college students      */
 /* -------------------------------------------------------------------------- */
 
 /* Value the contact form's "What do you need?" select uses for this offer.
    `?interest=student-project` on /contact preselects it. */
 export const STUDENT_PROJECT_INTEREST = "Student / college project";
 
+/* Copy below is taken from the student brochure (DevSyndicate-Brochure-
+   Version-2.pdf) — domains, free inclusions, add-ons, payment schedule and
+   terms and prices all come from it. Prices are STARTING prices per team, as
+   the brochure states — keep them in step with the brochure when it changes.
+   These are the only prices on the site; the business pages stay price-free. */
 export const studentProjects = {
-  /* Deliberately not in `nav`: the site's positioning is B2B, so this page is
-     reached from the home internship band, the footer, and direct links
-     (Instagram, college groups) instead. Listed by hand in the sitemap. */
+  /* Linked from `nav` (header, mobile menu, footer, sitemap) and from the
+     home internship band. */
   href: "/student-projects",
-  /* No published pricing — every price is quoted after scoping, so each
-     package ends in an enquiry rather than a number. */
   contactHref: "/contact?interest=student-project",
-  contactLabel: "Contact us for prices",
-  homeLink: "Need a college project built? See student projects",
-  eyebrow: "Student projects",
-  heading: { lead: "Your college project,", lit: "built with you." },
+  contactLabel: "Get a free quote",
+  whatsapp: {
+    display: "+91 95665 05404",
+    href: `https://wa.me/919566505404?text=${encodeURIComponent(
+      "Hi DevSyndicate, I’d like a quote for my final year project.",
+    )}`,
+  },
+  homeLink: "Stuck on your final year project? See student projects",
+
+  /* Seasonal home-page promo card, shown once to a first-time visitor.
+     - `enabled`: the season switch. false hides it everywhere.
+     - `season`: part of the "already seen" key in the visitor's browser.
+       Change it (e.g. "2027-28") to show the card again to everyone.
+     - `endsOn`: optional last day (YYYY-MM-DD, inclusive). After it the card
+       stops showing by itself; null runs until `enabled` is switched off. */
+  promo: {
+    enabled: true,
+    season: "2026-27",
+    endsOn: null as string | null,
+    eyebrow: "Final year projects",
+    heading: "Still stuck on your final year project?",
+    body: "We now build software projects for final year students: five domains, free PPT, live session, and viva preparation. From ₹6,999 per team.",
+    cta: "See student projects",
+    dismiss: "Not now",
+  },
+  eyebrow: "Software projects only",
+  heading: { lead: "Still stuck on your", lit: "final year project?" },
   intro:
-    "Mini projects, final-year projects, and custom builds for college students — engineered on the same stack and standards as our client work, and handed over with everything you need to understand, present, and defend it.",
+    "Let’s build it together. Budget-friendly software projects in five major domains, built around your team’s requirements and supported from topic selection to viva.",
+  /* Three facts under the hero buttons — the questions students ask first. */
+  facts: [
+    { value: "From ₹6,999", label: "per team" },
+    { value: "Within 10 days", label: "of agreeing the scope" },
+    { value: "50% to start", label: "never the full amount upfront" },
+  ],
 
-  areas: {
-    heading: { lead: "What we can", lit: "build for you." },
-    intro:
-      "Pick an area, bring your own topic, or ask us to suggest one that suits your course.",
+  /* Hero panel: everything that comes free with a project. */
+  kit: {
+    heading: "Free with every project",
     items: [
+      { name: "Source code & setup guide", body: "The complete code, with steps to install and run it." },
+      { name: "PPT for your project", body: "Slides made for your project." },
+      { name: "Live session", body: "We explain your project to you live." },
+      { name: "Viva preparation & report support", body: "Practice for viva questions and help preparing your report." },
+      { name: "Two rounds of minor revisions", body: "For when your guide wants changes." },
+    ],
+  },
+
+  /* Domains and their starting prices are one list — the brochure's price
+     table order (cheapest first), with each domain's example projects. */
+  pricing: {
+    heading: { lead: "Choose your domain.", lit: "Prices start here." },
+    note: "Starting prices, per team. Your scope sets the final price.",
+    columns: { domain: "Domain", price: "Starting price" },
+    domains: [
       {
-        name: "Web Applications",
-        body: "Full-stack web apps with a real database, login, and dashboards — built in React, Next.js, and Node.",
+        name: "AI Agents & Intelligent Automation",
+        examples: "Data processing, screening, alert systems, workflow tools",
+        price: "₹6,999",
       },
       {
-        name: "Mobile Apps",
-        body: "Cross-platform Android and iOS apps in Flutter, from screens and navigation to a working backend.",
+        name: "Full Stack Web Development",
+        examples: "Management systems, dashboard platforms, booking systems, online portals",
+        price: "₹7,999",
       },
       {
-        name: "AI & Machine Learning",
-        body: "Chatbots, recommendation, classification, and LLM-powered features — with the model explained, not hidden.",
+        name: "Mobile App Development",
+        examples: "Tracking apps, ordering apps, booking apps",
+        price: "₹9,999",
       },
       {
-        name: "Management Systems",
-        body: "Inventory, billing, attendance, library, and booking systems — the classic project, done properly.",
+        name: "Cloud Computing & DevOps (AWS)",
+        examples: "Serverless systems, deployment pipelines, monitoring platforms",
+        price: "₹9,999",
       },
       {
-        name: "Automation & APIs",
-        body: "Integrations, scrapers, bots, and workflow automation that connect real services together.",
+        name: "Generative AI & LLM",
+        examples: "Chat assistants, document assistants, content generators, summary tools",
+        price: "₹11,999",
       },
       {
-        name: "UI/UX Design",
-        body: "Research, wireframes, and polished interface designs in Figma, ready to present or to build.",
+        name: "Web + mobile combined",
+        examples: "A web platform and its mobile app in one project",
+        price: "₹15,999",
+      },
+    ],
+    idea: {
+      title: "Your idea or ours.",
+      body: "Bring your own topic, or let us suggest one.",
+    },
+    referral: {
+      title: "Refer a team. You both save.",
+      body: "Up to 10% off for both teams when the team you refer books, from your college or any other.",
+    },
+    addOns: {
+      heading: "Optional add-ons",
+      items: [
+        { name: "Live deployment", price: "₹1,499" },
+        { name: "Research paper guidance", price: "₹3,999" },
+        { name: "Delivery in 5 days or less", price: "+25%" },
+        { name: "Add-on features, each", price: "₹500–₹1,500" },
+      ],
+    },
+  },
+
+  /* The journey from first message to viva, with the brochure's payment
+     schedule placed at the step where each payment falls. A real sequence,
+     so the steps are numbered. */
+  route: {
+    heading: { lead: "From topic", lit: "to viva." },
+    intro: "Six steps, and you never pay the full amount upfront.",
+    steps: [
+      {
+        title: "Send your topic",
+        body: "Bring your own or ask us for one. The discussion and the quote are free.",
+        pay: null,
+      },
+      {
+        title: "Agree the scope",
+        body: "We fix the features and the final price with your team.",
+        pay: "Pay 50% to start",
+      },
+      {
+        title: "We build it",
+        body: "Your entire project within 10 days of agreeing the scope. 5 days or less is 25% extra.",
+        pay: null,
+      },
+      {
+        title: "See the demo",
+        body: "See it working before you pay any more.",
+        pay: "Pay the next 30%",
+      },
+      {
+        title: "Handover",
+        body: "Source code, setup guide, and the PPT for your project.",
+        pay: "Pay the last 20%",
+      },
+      {
+        title: "Ready for viva",
+        body: "A live session on your project, viva practice, and report support.",
+        pay: null,
       },
     ],
   },
 
-  packages: {
-    heading: { lead: "Packages and", lit: "pricing." },
-    intro:
-      "Every project is scoped before it is priced, so the quote matches what you actually need. Tell us your topic and deadline and we’ll come back with a price.",
-    priceNote: "Price on request",
-    items: [
+  /* The brochure's terms, grouped by what they mean for the student: what can
+     add to the price, and how the price itself works. College rules is the
+     one note a student should act on, so it is set apart. */
+  terms: {
+    heading: "Before you book.",
+    intro: "The terms that apply to every project.",
+    groups: [
       {
-        name: "Mini Project",
-        blurb: "For semester and lab projects — a focused application that solves one clear problem.",
-        includes: [
-          "Working source code",
-          "Project report",
-          "Setup and run guide",
-          "Code walkthrough session",
+        title: "What can cost extra",
+        items: [
+          {
+            title: "Third-party costs",
+            body: "Deployment, hosting, AWS, API usage, domains, and app store fees are extra.",
+          },
+          {
+            title: "Faster delivery",
+            body: "Standard delivery is within 10 days of agreeing the scope. 5 days or less is 25% extra.",
+          },
+          {
+            title: "Add-on features",
+            body: "₹500–₹1,500 per added feature. Larger projects get a custom quote.",
+          },
         ],
       },
       {
-        name: "Final-Year Project",
-        blurb: "For major and final-year projects — a complete system with a database, a real problem, and a polished interface.",
-        featured: true,
-        includes: [
-          "Everything in Mini Project",
-          "Presentation slides",
-          "Architecture, UML, and ER diagrams",
-          "Viva preparation session",
-        ],
-      },
-      {
-        name: "Custom Project",
-        blurb: "Your own idea, or your college’s exact specification — scoped with you before any work starts.",
-        includes: [
-          "Topic and scope discussion",
-          "Feature list agreed up front",
-          "Report in your college’s format",
-          "Same handover as Final-Year",
+        title: "How pricing works",
+        items: [
+          {
+            title: "Starting prices",
+            body: "Prices are per team, and they are starting prices. The scope sets the final price.",
+          },
+          {
+            title: "Referral discount",
+            body: "Up to 10% off for both teams when the referred team books.",
+          },
         ],
       },
     ],
-  },
-
-  steps: {
-    heading: { lead: "How it", lit: "works." },
-    items: [
-      { title: "Share your topic", body: "Tell us your course, your idea or requirements, and your deadline." },
-      { title: "Get a quote", body: "We scope the project with you and send a price before any work starts." },
-      { title: "Build with check-ins", body: "You see progress as it’s built and can ask questions along the way." },
-      { title: "Handover", body: "Code, documents, and a walkthrough so you can explain every part of it." },
-    ],
-  },
-
-  faq: {
-    heading: "Common questions.",
-    items: [
-      {
-        q: "How much does a project cost?",
-        a: "It depends on the scope — the area, the features, and the documents you need. Contact us with your topic and we’ll send a quote before you commit to anything.",
-      },
-      {
-        q: "Can I choose my own topic?",
-        a: "Yes. Bring your own idea or your college’s specification, or ask us to suggest topics that fit your course and timeline.",
-      },
-      {
-        q: "Will I understand the project?",
-        a: "That’s the point of the handover. We walk you through the code and the architecture so you can present it and answer questions about it yourself.",
-      },
-      {
-        q: "How long does it take?",
-        a: "It depends on the project. We agree a delivery date with you as part of the quote, so you know before you start.",
-      },
-    ],
+    collegeRules: {
+      title: "College rules",
+      body: "Please follow your college’s rules on outside project support.",
+    },
   },
 
   close: {
-    heading: "Have a project topic in mind?",
-    body: "Tell us your course, your idea, and your deadline. We’ll come back with what it takes and what it costs.",
+    heading: "Let’s build your project.",
+    body: "Send us your topic for a free discussion and a quote.",
   },
 } as const;

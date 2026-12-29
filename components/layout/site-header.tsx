@@ -138,13 +138,17 @@ export function SiteHeader() {
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
 
+              /* md–lg is too narrow for six links: the logo already goes
+                 home, so Home drops out there, and long labels shorten. */
+              const short = "short" in item ? item.short : null;
+
               return (
-                <li key={item.href}>
+                <li key={item.href} className={item.href === "/" ? "hidden lg:block" : undefined}>
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative block rounded-full px-3 py-2 text-sm font-medium lg:px-4",
+                      "relative block rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap lg:px-4",
                       "transition-colors duration-[var(--duration-fast)]",
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                       active
@@ -152,7 +156,14 @@ export function SiteHeader() {
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {item.label}
+                    {short ? (
+                      <>
+                        <span className="lg:hidden">{short}</span>
+                        <span className="hidden lg:inline">{item.label}</span>
+                      </>
+                    ) : (
+                      item.label
+                    )}
                     {active ? (
                       // Inside glass the old solid fill read as a second,
                       // brighter pane. A wash plus a hairline sits in the same

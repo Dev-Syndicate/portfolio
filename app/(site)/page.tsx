@@ -5,6 +5,7 @@ import { TechnologyStrip } from "@/components/sections/technology-strip";
 import { ProcessStrip } from "@/components/sections/process-strip";
 import { InternshipCta } from "@/components/sections/internship-cta";
 import { ContactCta } from "@/components/sections/contact-cta";
+import { StudentPromo } from "@/components/sections/student-promo";
 
 /* ---------------------------------------------------------------------------
    Home follows the reference's narrative order, which is a deliberate
@@ -42,6 +43,8 @@ export default function Home() {
       <ProcessStrip />
       <InternshipCta />
       <ContactCta />
+      {/* Seasonal, first-visit only — see `studentProjects.promo`. */}
+      <StudentPromo />
     </>
   );
 }
