@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const revalidate = 60;
 
 const description =
-  "The DevSyndicate blog — practical writing on software, AI, and automation: choosing a stack, performance, and the decisions behind building for the web.";
+  "The DevSyndicate blog. Practical writing on software, AI, and automation: choosing a stack, performance, and the decisions behind building for the web.";
 
 export const metadata = pageMetadata({
   title: "Blog",
@@ -89,7 +89,7 @@ export default async function BlogPage() {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Blog — DevSyndicate",
+    name: "Blog | DevSyndicate",
     url: abs("/blog"),
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting",
@@ -107,7 +107,7 @@ export default async function BlogPage() {
         data={[
           webPageSchema({
             path: "/blog",
-            name: "Blog — DevSyndicate",
+            name: "Blog | DevSyndicate",
             description,
           }),
           breadcrumbSchema([
@@ -121,7 +121,7 @@ export default async function BlogPage() {
       <PageHeader
         eyebrow="Blog"
         title={{ lead: "Notes from", lit: "the build." }}
-        intro="Practical writing on software, AI, and automation — what we've learned shipping systems that have to keep running after we leave."
+        intro="Practical writing on software, AI, and automation: what we've learned shipping systems that have to keep running after we leave."
       />
 
       <div className="container-page pt-14 pb-24">

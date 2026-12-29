@@ -8,7 +8,7 @@ import { seo, site } from "@/lib/content";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — ${seo.tagline}`,
+    name: `${site.name} | ${seo.tagline}`,
     short_name: site.name,
     description: site.promise,
     start_url: "/",

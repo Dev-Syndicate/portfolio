@@ -14,7 +14,7 @@ import { seo, site } from "@/lib/content";
  * CSS custom properties).
  */
 
-export const alt = `${site.name} — ${seo.tagline}`;
+export const alt = `${site.name} | ${seo.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

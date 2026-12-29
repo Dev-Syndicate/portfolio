@@ -32,7 +32,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const legal: MetadataRoute.Sitemap = ["/privacy", "/terms"].map((path) => ({
+  const legal: MetadataRoute.Sitemap = [
+    "/privacy",
+    "/terms",
+    "/justgrow/privacy",
+  ].map((path) => ({
     url: new URL(path, site.url).toString(),
     lastModified: deployDate,
     changeFrequency: "yearly",

@@ -206,7 +206,7 @@ export function SiteFooter() {
             size jump doing all the work. */}
         <div className="grid gap-x-10 gap-y-12 pt-16 pb-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pt-20">
           <div className="flex max-w-md flex-col items-start gap-6">
-            <Link href="/" aria-label={`${site.name} — home`} className="group">
+            <Link href="/" aria-label={`${site.name} home`} className="group">
               <MarkLockup
                 name={site.name}
                 size={36}

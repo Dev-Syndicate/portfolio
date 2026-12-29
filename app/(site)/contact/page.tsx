@@ -58,12 +58,12 @@ const details = [
   {
     icon: MessageSquare,
     title: "What to send",
-    body: "What you're building, who it's for, and what it has to achieve. Rough is fine — we'd rather start from the real problem than a polished brief.",
+    body: "What you're building, who it's for, and what it has to achieve. Rough is fine. We'd rather start from the real problem than a polished brief.",
   },
   {
     icon: ShieldCheck,
     title: "What you get back",
-    body: "An honest read on scope and approach — including when the answer is that you don't need us for this.",
+    body: "An honest read on scope and approach, including when the answer is that you don't need us for this.",
   },
 ];
 
@@ -88,7 +88,7 @@ export default async function ContactPage({
         data={[
           webPageSchema({
             path: "/contact",
-            name: "Contact — DevSyndicate",
+            name: "Contact | DevSyndicate",
             description,
           }),
           breadcrumbSchema([
@@ -100,7 +100,7 @@ export default async function ContactPage({
       <PageHeader
         eyebrow="Contact"
         title={{ lead: "Tell us where", lit: "the work gets stuck." }}
-        intro="Share the goal and the constraints. You'll get an honest view of scope, timeline, and cost — including when the answer is that you don't need us."
+        intro="Share the goal and the constraints. You'll get an honest view of scope, timeline, and cost, including when the answer is that you don't need us."
       />
 
       <div className="section-y-sm pb-24">

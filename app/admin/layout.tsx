@@ -14,7 +14,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s — Admin" },
+  title: { default: "Admin", template: "%s | Admin" },
   // The entire admin area is never indexed.
   robots: { index: false, follow: false },
 };
